@@ -38,15 +38,15 @@ No automated tests. Run `Main` and try:
 | Structure | Operation | Complexity |
 |-----------|-----------|------------|
 | ArrayList | get, set | O(1) |
-| | add at end | O(1) amortized |
+| | add at end | O(1)  |
 | | add/remove at index i | O(n) |
 | LinkedList | get, set at i | O(n) |
 | | add at end, remove last | O(1) |
 | | add/remove at index i | O(n) |
 | Stack | push, pop, peek | O(1) |
-| Queue | enqueue | O(1) amortized |
+| Queue | enqueue | O(1)  |
 | | dequeue | O(1) |
-| Navigation | visit, goBack, goForward | O(1) amortized |
+| Navigation | visit, goBack, goForward | O(1)  |
 | | showHistory | O(m) |
 | | closeBrowser, restoreLastSession | O(N) |
 
