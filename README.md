@@ -33,7 +33,7 @@ No automated tests. Run `Main` and try:
 
 ---
 
-## Time Complexity O(·)
+## Time Complexity O()
 
 | Structure | Operation | Complexity |
 |-----------|-----------|------------|
