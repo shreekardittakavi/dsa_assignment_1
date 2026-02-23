@@ -1,8 +1,8 @@
 # DSA Assignment 1 — Browser Navigation
 
-Name: Shreekar Dittakabi
-NetID: SXD230177
-Section: CE 3345.005
+Name: Shreekar Dittakavi \\
+NetID: SXD230177 \\
+Section: CE 3345.005 \\
 
 
 Console browser navigation using custom **stack**, **queue**, **linked list**, and **array list**. Supports back/forward, history, and saving/restoring a session.
