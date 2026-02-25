@@ -1,6 +1,6 @@
 import java.util.NoSuchElementException;
 
-public class BrowserQueue<E> implements Iterable<E>{
+public class BrowserQueue<E> implements Iterable<E> {
     private final BrowserArrayList<E> list;
     private int front = 0;
     private int count = 0;
@@ -10,22 +10,7 @@ public class BrowserQueue<E> implements Iterable<E>{
     }
 
     public java.util.Iterator<E> iterator() {
-        return new java.util.Iterator<E>() {
-            private int seen = 0;
-            
-            public boolean hasNext() {
-                return seen < count;
-            }
-
-            public E next() {
-                if (!hasNext()) {
-                    throw new NoSuchElementException();
-                }
-                E val = list.get((front + seen) % list.size());
-                seen++;
-                return val;
-            }
-        };
+        return new QueueIterator();
     }
 
     public void enqueue(E element) {
@@ -60,5 +45,22 @@ public class BrowserQueue<E> implements Iterable<E>{
         list.clear();
         front = 0;
         count = 0;
+    }
+
+    private class QueueIterator implements java.util.Iterator<E> {
+        private int seen = 0;
+
+        public boolean hasNext() {
+            return seen < count;
+        }
+
+        public E next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException();
+            }
+            E val = list.get((front + seen) % list.size());
+            seen++;
+            return val;
+        }
     }
 }

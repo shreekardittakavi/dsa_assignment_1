@@ -1,4 +1,7 @@
-public class BrowserStack<E> implements Iterable<E>{
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+public class BrowserStack<E> implements Iterable<E> {
     private final BrowserLinkedList<E> list;
 
     public BrowserStack() {
@@ -6,7 +9,8 @@ public class BrowserStack<E> implements Iterable<E>{
     }
 
     public java.util.Iterator<E> iterator() {
-        return list.iterator();
+        // return list.iterator();
+        return new StackIterator();
     }
 
     public void push(E element) {
@@ -19,7 +23,7 @@ public class BrowserStack<E> implements Iterable<E>{
         }
         return list.remove(size() - 1);
     }
-    
+
     public E peek() {
         if (isEmpty()) {
             throw new java.util.EmptyStackException();
@@ -37,5 +41,21 @@ public class BrowserStack<E> implements Iterable<E>{
 
     public void clear() {
         list.clear();
+    }
+
+    private class StackIterator implements java.util.Iterator<E> {
+        private java.util.Iterator<E> lisIterator = (Iterator<E>) list.iterator();
+
+        public boolean hasNext() {
+            return lisIterator.hasNext();            
+        }
+
+        public E next() {
+            if (!hasNext()) {
+                throw new NoSuchElementException();
+            }
+            
+            return lisIterator.next();
+        }
     }
 }
